@@ -546,17 +546,6 @@
             </div>
         </main>
     </div>
-    <script>
-        // Updates the address bar path when served over http(s) (e.g. local server).
-        // Domain will still be localhost — only the real Maricopa portal uses sisprodpub.erp.maricopa.edu.
-        (function () {
-            if (location.protocol === 'file:') return;
-            var path = '/psc/MCPACPRD_6/EMPLOYEE/SA/c/SSR_STUDENT_ACAD_REC_FL.SSR_MD_ACAD_REC_FL.GBL';
-            var query = '?Action=U&MD=Y&GMenu=SSR_STUDENT_ACAD_REC_FL&GComp=SSR_ACADREC_NAV_FL&GPage=SCC_START_PAGE_FL&scname=CS_SSR_ACADEMIC_RECORDS_FL';
-            if (location.pathname !== path || location.search !== query) {
-                history.replaceState(null, document.title, path + query);
-            }
-        })();
-    </script>
+
 </body>
 </html>

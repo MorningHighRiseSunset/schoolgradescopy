@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment History</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+      font-size: 14px;
+    }
+    .sidebar {
+      width: 260px;
+      min-width: 260px;
+      background: #f2f2f2;
+      border-right: 1px solid #ddd;
+      flex-shrink: 0;
+    }
+    .account-balance {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid #ddd;
+      background: #fff;
+    }
+    .account-balance .label {
+      font-size: 13px;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .balance-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .nav-section {
+      margin-top: 0;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 11px 14px;
+      color: #333;
+      text-decoration: none;
+      gap: 10px;
+      font-size: 13px;
+      background: #f2f2f2;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .nav-item:hover { background: #e8e8e8; }
+    .nav-item.active {
+      background: #d4edda;
+      border-left: 4px solid #28a745;
+      padding-left: 10px;
+    }
+    .nav-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .nav-label {
+      line-height: 1;
+    }
+    .nav-sub {
+      padding-left: 22px;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .nav-sub .nav-icon {
+      width: 18px;
+      height: 18px;
+    }
+    .nav-item.nav-sub.active {
+      padding-left: 18px;
+    }
+    .chevron {
+      width: 12px;
+      height: 12px;
+      margin-left: auto;
+      color: #999;
+      flex-shrink: 0;
+    }
+    .main {
+      flex: 1;
+      background: #fff;
+      padding: 20px 24px;
+      overflow: auto;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .header-row h1 {
+      font-size: 18px;
+      font-weight: bold;
+      color: #000;
+    }
+    .rows-count {
+      font-size: 12px;
+      color: #666;
+    }
+    .table-wrap {
+      border: 1px solid #ccc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid #ccc;
+      border-top: 1px solid #ccc;
+      color: #333;
+      font-weight: bold;
+      font-size: 13px;
+      background: #f5f5f5;
+    }
+    thead th:first-child {
+      width: 110px;
+      border-top: none;
+    }
+    thead th.amount-col {
+      text-align: right;
+      width: 100px;
+    }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e0e0e0;
+      color: #333;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    tbody tr:hover {
+      background: #fafafa;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .amount {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .arrow {
+      color: #aaa;
+      text-align: right;
+      width: 24px;
+      font-size: 15px;
+    }
+    .footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="account-balance">
+      <div class="label">
+        <svg class="balance-icon" viewBox="0 0 24 24" fill="none" stroke="#2980B9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="13" rx="2"/>
+          <path d="M3 10h18"/>
+          <circle cx="17" cy="14" r="1.2" fill="#2980B9" stroke="none"/>
+        </svg>
+        <span>Account Balance</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <a class="nav-item" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#E74C3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/>
+          <path d="M9 8h6M9 12h6"/>
+        </svg>
+        <span class="nav-label">Charges</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 15l6-6 6 6"/>
+        </svg>
+      </a>
+      <a class="nav-item nav-sub" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#E74C3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/>
+          <path d="M9 8h6M9 12h6"/>
+        </svg>
+        <span class="nav-label">Charges Due</span>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <a class="nav-item" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#54890A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="12" rx="2"/>
+          <path d="M3 10h18"/>
+          <path d="M7 15h4"/>
+        </svg>
+        <span class="nav-label">Payments</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 15l6-6 6 6"/>
+        </svg>
+      </a>
+      <a class="nav-item active nav-sub" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#2980B9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+        <span class="nav-label">Payment History</span>
+      </a>
+      <a class="nav-item nav-sub" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#54890A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="12" rx="2"/>
+          <path d="M3 10h18"/>
+          <path d="M12 13v4M10 15h4"/>
+        </svg>
+        <span class="nav-label">Make a Payment</span>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <a class="nav-item" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#2980B9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 3h7l4 4v14H7z"/>
+          <path d="M14 3v4h4"/>
+          <path d="M10 13l2 2 4-4"/>
+        </svg>
+        <span class="nav-label">1098-T</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <a class="nav-item" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#7F8C8D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="5" width="16" height="15" rx="2"/>
+          <path d="M4 10h16M8 3v4M16 3v4"/>
+          <path d="M9.5 15l1.8 1.8 3.4-3.6"/>
+        </svg>
+        <span class="nav-label">Payment Plans</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </a>
+    </div>
+
+  </aside>
+
+  <main class="main">
+    <div class="header-row">
+      <h1>Payment Details</h1>
+      <div class="rows-count">6 rows</div>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date Posted</th>
+          <th>Description</th>
+          <th>Business Unit</th>
+          <th class="amount-col">Amount</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>09/27/2026</td>
+          <td>Tuition Charge Additional Assessment</td>
+          <td>Glendale Community College</td>
+          <td class="amount">215.00</td>
+          <td class="arrow">›</td>
+        </tr>
+        <tr>
+          <td>09/22/2026</td>
+          <td>Credit Card Payment</td>
+          <td>Glendale Community College</td>
+          <td class="amount">434.00</td>
+          <td class="arrow">›</td>
+        </tr>
+        <tr>
+          <td>08/28/2026</td>
+          <td>Textbook Charge</td>
+          <td>Glendale Community College</td>
+          <td class="amount">187.00</td>
+          <td class="arrow">›</td>
+        </tr>
+        <tr>
+          <td>08/20/2026</td>
+          <td>Federal Pell Grant</td>
+          <td>Glendale Community College</td>
+          <td class="amount">1,897.00</td>
+          <td class="arrow">›</td>
+        </tr>
+        <tr>
+          <td>08/18/2026</td>
+          <td>Registration Fee</td>
+          <td>Glendale Community College</td>
+          <td class="amount">15.00</td>
+          <td class="arrow">›</td>
+        </tr>
+        <tr>
+          <td>08/18/2026</td>
+          <td>Tuition Charge</td>
+          <td>Glendale Community College</td>
+          <td class="amount">1,261.00</td>
+          <td class="arrow">›</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="footer">
+      Currency used is US Dollar
+    </div>
+  </main>
+</body>
+</html>
